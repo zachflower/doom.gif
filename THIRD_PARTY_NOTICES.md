@@ -22,6 +22,12 @@ No artwork reuse license has been established. Obtain permission or substitute
 an image you are entitled to distribute before publishing. Doom names and marks
 belong to their respective owners; this project is not affiliated with id Software.
 
+## Demo heading artwork
+`demo/new.png` is the 149×53 “NEW” graphic supplied by the contributor from
+an archived id Software page. Its original author and reuse permission haven't
+been verified. It isn't covered by the project's GPL license. Get permission
+or replace it before publishing.
+
 ## Game data
 
 No WAD is included in this repository or its default distribution. The engine's

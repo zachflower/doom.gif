@@ -6,51 +6,60 @@
 <title>DOOM.gif: Doom in an 88×31 badge</title>
 <meta name="description" content="An 88×31 website badge that runs real Doom when you click it.">
 <style>
-  :root { color-scheme: dark; }
-  body { max-width: 40rem; margin: 4rem auto; padding: 0 1rem; background: #141414; color: #e4e4e4; font: 1rem/1.6 ui-monospace, Menlo, Consolas, monospace; }
-  h1 { margin: 0 0 .5rem; font-size: 1.75rem; }
-  h2 { margin: 2rem 0 .5rem; font-size: 1.1rem; }
-  a { color: #f0a8a8; }
+  /* Styled after mid-90s software download pages: black page, serif text, boxed tables, red links. */
+  body { max-width: 44rem; margin: 0 auto; padding: 1rem; background: #000; color: #fff; font: 1rem/1.3 "Times New Roman", Times, serif; }
+  h1 { margin: 1rem 0; text-align: center; font: bold 1.5rem/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .3em; }
+  .new { width: 149px; height: 53px; margin: 0 auto 1.5rem; background: url("new.png") center / contain no-repeat; }
+  .new span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  a { color: #e01010; }
   :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  .stage { margin: 2rem 0; padding: 1.5rem; border: 1px solid #333; text-align: center; }
+  hr { border: 0; border-top: 1px solid #aaa; margin: 1.5rem 0; }
+  table { width: 100%; margin: 0 0 1.5rem; border: 4px ridge #aaa; border-collapse: separate; border-spacing: 2px; }
+  caption { display: table-caption; caption-side: top; }
+  th, td { padding: 4px 6px; border: 1px solid #ccc; vertical-align: top; text-align: left; }
+  thead th { padding: 0 6px; text-align: center; font: normal 1.75rem/1.4 "Times New Roman", Times, serif; }
+  th[scope=row] { width: 8rem; font-weight: normal; text-align: center; }
+  td.stage { text-align: center; padding: 1.25rem; }
+  .stage [data-doom] { display: inline-block; width: 88px; height: 31px; vertical-align: middle; }
   .stage img, .stage canvas { vertical-align: middle; }
-  .stage p { margin: .75rem 0 0; color: #aaa; font-size: .875rem; }
-  dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1.5rem; margin: 0; }
-  dt { color: #f0a8a8; } dd { margin: 0; }
-  label { display: block; margin-top: 2rem; }
-  input { font: inherit; width: 100%; box-sizing: border-box; margin-top: .25rem; padding: .25rem .5rem; background: #1e1e1e; color: inherit; border: 1px solid #555; }
+  label { display: block; }
+  input { width: 100%; box-sizing: border-box; margin-top: 4px; padding: 2px 4px; background: #000; color: #fff; border: 1px solid #ccc; font: inherit; }
+  footer { text-align: center; font-size: .875rem; }
 </style>
 </head>
 <body>
 <main>
-  <h1>DOOM.gif</h1>
-  <p>This 88×31 badge runs real Doom. Click it.</p>
+  <h1>DOOM.GIF</h1>
+  <p class="new"><span>New</span></p>
 
-  <div class="stage">
-    <a href="https://flower.codes/doom.gif/" data-doom><img src="../dist/doom.gif" width="88" height="31" alt="This badge runs Doom"></a>
-    <p>Those are the only pixels the game gets.</p>
-  </div>
+  <table>
+    <thead><tr><th colspan="2">DOOM.gif</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Description</th><td>An 88×31 website badge that runs real Doom. Click it.</td></tr>
+      <tr><th scope="row">Try it</th><td class="stage"><a href="https://flower.codes/doom.gif/" data-doom><img src="../dist/doom.gif" width="88" height="31" alt="This badge runs Doom"></a>
+      <tr><th scope="row">Needs</th><td>A desktop keyboard. No sound or touch. If the badge just follows its link, the game files aren't here: run <code>npm run build</code> and <code>python3 scripts/get-shareware.py</code>, then reload.</td></tr>
+      <tr><th scope="row">Location</th><td><a href="https://github.com/zachflower/doom.gif">https://github.com/zachflower/doom.gif</a></td></tr>
+    </tbody>
+  </table>
 
-  <h2>Controls</h2>
-  <dl>
-    <dt>W S / ↑ ↓</dt><dd>move</dd>
-    <dt>A D</dt><dd>strafe</dd>
-    <dt>← →</dt><dd>turn</dd>
-    <dt>Space / Ctrl</dt><dd>fire</dd>
-    <dt>E</dt><dd>open doors</dd>
-    <dt>Shift</dt><dd>run</dd>
-    <dt>1–7</dt><dd>pick a weapon</dd>
-    <dt>Esc</dt><dd>put the badge back</dd>
-  </dl>
-  <p>Clicking elsewhere or switching tabs pauses the game. Click the badge to continue.</p>
+  <hr>
 
-  <h2>Before you click</h2>
-  <p>You need a desktop keyboard. There's no sound or touch support. If the badge just follows its link, the game files aren't here: run <code>npm run build</code> and <code>python3 scripts/get-shareware.py</code>, then reload.</p>
+  <table>
+    <thead><tr><th colspan="2">Controls</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Move</th><td>W S or ↑ ↓</td></tr>
+      <tr><th scope="row">Strafe / turn</th><td>A D / ← →</td></tr>
+      <tr><th scope="row">Fire</th><td>Space or Ctrl</td></tr>
+      <tr><th scope="row">Use</th><td>E opens doors</td></tr>
+      <tr><th scope="row">Run</th><td>Shift</td></tr>
+      <tr><th scope="row">Weapons</th><td>1–7</td></tr>
+      <tr><th scope="row">Exit</th><td>Esc puts the badge back. Clicking away or switching tabs pauses the game.</td></tr>
+    </tbody>
+  </table>
 
-  <label>The rest of the page keeps working
-    <input placeholder="Type here while the game is paused"></label>
 
-  <p><a href="https://github.com/zachflower/doom.gif">Source, embed instructions, and licensing</a></p>
+
+  <footer>Doom is a trademark of its owners. This project isn't affiliated with them.</footer>
 </main>
 <script src="../dist/doom-gif.js" defer></script>
 </body>
