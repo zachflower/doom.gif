@@ -1,0 +1,6 @@
+{
+  "name": "doom-gif",
+  "private": true,
+  "scripts": {"test": "playwright test", "build": "sh scripts/build.sh"},
+  "devDependencies": {"@playwright/test": "1.65.1"}
+}

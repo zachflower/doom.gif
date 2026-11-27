@@ -1,0 +1,57 @@
+[
+  {
+    "path": "doom-gif.js",
+    "bytes": 10129,
+    "sha256": "b251f5dd30e59d48013e79a690f5107d0a7d2abca5822388889d9118c6b69bbe"
+  },
+  {
+    "path": "doom.gif",
+    "bytes": 7767,
+    "sha256": "324dfdc1c082ca24f61e24cf10f217208c78fc0585538ec1b4e2744316659443"
+  },
+  {
+    "path": "engine/UPSTREAM",
+    "bytes": 41,
+    "sha256": "560a7de443e3d06f0f44cc8a77f782d94baf1de2317ab9257de98fddfebf666d"
+  },
+  {
+    "path": "engine/doom.js",
+    "bytes": 58705,
+    "sha256": "2ebde55a6fd167a48cc69f94f2aec011c879a4c14f3025ed43050f2d45772ab2"
+  },
+  {
+    "path": "engine/doom.wasm",
+    "bytes": 398017,
+    "sha256": "169a473a8826d63a3e818f7b5119027d5c127f95cb4f5c301a5635e9ac4fa74c"
+  },
+  {
+    "path": "engine/render.js",
+    "bytes": 1826,
+    "sha256": "07b56f47c3859c3fb38aea699c5df0bafadbcfa5f141c14cb05da440f181918a"
+  },
+  {
+    "path": "engine/worker.js",
+    "bytes": 3352,
+    "sha256": "b0f1723b5af310057580ea5c2a0db100c116d490c53f84ad335dd2cd048dd297"
+  },
+  {
+    "path": "engine-source.tar.gz",
+    "bytes": 3165699,
+    "sha256": "7dbcecb2f9fe070d8429c2ab292405bd89618eb52d61f5bc8f483dc77ea79b13"
+  },
+  {
+    "path": "licenses/THIRD_PARTY_NOTICES.md",
+    "bytes": 1919,
+    "sha256": "b1b853d65e3bbef3e1df2e29730f2344b9b6c60ea8ff4b735595b749abd597e3"
+  },
+  {
+    "path": "licenses/emscripten.txt",
+    "bytes": 5093,
+    "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+  },
+  {
+    "path": "licenses/engine-GPL-2.0.txt",
+    "bytes": 18092,
+    "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+  }
+]

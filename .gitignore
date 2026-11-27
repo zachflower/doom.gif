@@ -1,0 +1,8 @@
+.cache/
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.wad
+*.WAD
+.DS_Store

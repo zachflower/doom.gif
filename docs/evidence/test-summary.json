@@ -1,0 +1,8 @@
+{
+  "startTime": "2026-11-27T17:16:24.098Z",
+  "duration": 50443.547,
+  "expected": 19,
+  "skipped": 2,
+  "unexpected": 0,
+  "flaky": 0
+}

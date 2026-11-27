@@ -1,0 +1,64 @@
+{
+  "browser": "webkit",
+  "latencyMs": 150,
+  "begin": [
+    5,
+    1,
+    69206016,
+    -236978176,
+    16384,
+    100,
+    50,
+    1,
+    0,
+    0
+  ],
+  "moved": [
+    40,
+    1,
+    69200415,
+    -222974830,
+    16384,
+    100,
+    50,
+    1,
+    0,
+    0
+  ],
+  "paused": [
+    180,
+    1,
+    67635687,
+    -214181467,
+    9024,
+    100,
+    200,
+    2,
+    2,
+    0
+  ],
+  "resumed": [
+    195,
+    1,
+    67891210,
+    -213881308,
+    9024,
+    100,
+    200,
+    2,
+    2,
+    0
+  ],
+  "requests": [
+    "http://127.0.0.1:8731/demo/",
+    "http://127.0.0.1:8731/dist/doom.gif",
+    "http://127.0.0.1:8731/dist/doom-gif.js",
+    "http://127.0.0.1:8731/dist/engine/worker.js",
+    "http://127.0.0.1:8731/dist/engine/doom.js",
+    "http://127.0.0.1:8731/dist/engine/render.js",
+    "http://127.0.0.1:8731/dist/doom1.wad",
+    "http://127.0.0.1:8731/dist/engine/doom.wasm",
+    "http://127.0.0.1:8731/dist/engine/worker.js"
+  ],
+  "errors": []
+}
