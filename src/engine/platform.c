@@ -7,6 +7,9 @@
 #include "m_menu.h"
 #include "g_game.h"
 
+/* Browser-facing adapter for DoomGeneric. The worker drives everything through the badge_* exports. */
+
+/* Ring buffer of key events: low byte is the Doom key code, bit 8 is down. */
 static uint16_t keys[512];
 static unsigned read_key, write_key;
 static uint32_t ticks = 1;
@@ -33,6 +36,7 @@ EMSCRIPTEN_KEEPALIVE void badge_key(int key, int down) {
     if (write_key - read_key < 512)
         keys[write_key++ % 512] = (down << 8) | (key & 255);
 }
+/* Starts E1M1 at skill 3 with sound off, using the WAD the worker wrote to the virtual filesystem. */
 EMSCRIPTEN_KEEPALIVE void badge_start(void) {
     static char *args[] = {"doom", "-iwad", "/doom1.wad", "-warp", "1", "1",
                            "-skill", "3", "-nosound", "-nomusic", "-config", "/badge.cfg"};
@@ -48,6 +52,7 @@ EMSCRIPTEN_KEEPALIVE void badge_tick(void) {
     doomgeneric_Tick();
 }
 EMSCRIPTEN_KEEPALIVE uint32_t *badge_pixels(void) { return DG_ScreenBuffer; }
+/* Read-only engine state for tests: tic, map, position, angle, health, ammo, weapon, cheats, game state. */
 EMSCRIPTEN_KEEPALIVE int badge_state(int field) {
     player_t *p = &players[consoleplayer];
     switch (field) {

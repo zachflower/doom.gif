@@ -1,19 +1,57 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DOOM.gif — 2,728 pixels of hell</title>
+<title>DOOM.gif: Doom in an 88×31 badge</title>
+<meta name="description" content="An 88×31 website badge that runs real Doom when you click it.">
 <style>
-  body { max-width: 42rem; margin: 4rem auto; padding: 0 1rem; background: #161616; color: #ddd; font: 16px/1.6 monospace; }
-  a { color: #eaa; } img { vertical-align: middle; } :focus-visible { outline: 2px solid #fff; }
+  :root { color-scheme: dark; }
+  body { max-width: 40rem; margin: 4rem auto; padding: 0 1rem; background: #141414; color: #e4e4e4; font: 1rem/1.6 ui-monospace, Menlo, Consolas, monospace; }
+  h1 { margin: 0 0 .5rem; font-size: 1.75rem; }
+  h2 { margin: 2rem 0 .5rem; font-size: 1.1rem; }
+  a { color: #f0a8a8; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .stage { margin: 2rem 0; padding: 1.5rem; border: 1px solid #333; text-align: center; }
+  .stage img, .stage canvas { vertical-align: middle; }
+  .stage p { margin: .75rem 0 0; color: #aaa; font-size: .875rem; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1.5rem; margin: 0; }
+  dt { color: #f0a8a8; } dd { margin: 0; }
+  label { display: block; margin-top: 2rem; }
+  input { font: inherit; width: 100%; box-sizing: border-box; margin-top: .25rem; padding: .25rem .5rem; background: #1e1e1e; color: inherit; border: 1px solid #555; }
 </style>
-<h1>DOOM.gif</h1>
-<p>An 88×31 web badge that actually runs Doom.<br>Because apparently everything else does.</p>
-<p><a href="https://flower.codes/doom.gif/" data-doom><img src="../dist/doom.gif" width="88" height="31" alt="This badge runs Doom"></a></p>
-<p>2,728 pixels of hell.</p>
-<p>Click the badge. W/S move, A/D strafe, arrows turn, Space or Ctrl fires, E opens doors, 1–7 selects weapons. Escape restores the badge. Tab or click elsewhere pauses; click the game to resume.</p>
-<p>Desktop keyboard required. No sound. Supply your own legitimate shareware <code>dist/doom1.wad</code> before activation; see the README.</p>
-<p><a href="https://github.com/zachflower/doom.gif">Source and embedding instructions</a></p>
-<label>Ordinary page input <input placeholder="The rest of the page still works"></label>
+</head>
+<body>
+<main>
+  <h1>DOOM.gif</h1>
+  <p>This 88×31 badge runs real Doom. Click it.</p>
+
+  <div class="stage">
+    <a href="https://flower.codes/doom.gif/" data-doom><img src="../dist/doom.gif" width="88" height="31" alt="This badge runs Doom"></a>
+    <p>Those are the only pixels the game gets.</p>
+  </div>
+
+  <h2>Controls</h2>
+  <dl>
+    <dt>W S / ↑ ↓</dt><dd>move</dd>
+    <dt>A D</dt><dd>strafe</dd>
+    <dt>← →</dt><dd>turn</dd>
+    <dt>Space / Ctrl</dt><dd>fire</dd>
+    <dt>E</dt><dd>open doors</dd>
+    <dt>Shift</dt><dd>run</dd>
+    <dt>1–7</dt><dd>pick a weapon</dd>
+    <dt>Esc</dt><dd>put the badge back</dd>
+  </dl>
+  <p>Clicking elsewhere or switching tabs pauses the game. Click the badge to continue.</p>
+
+  <h2>Before you click</h2>
+  <p>You need a desktop keyboard. There's no sound or touch support. If the badge just follows its link, the game files aren't here: run <code>npm run build</code> and <code>python3 scripts/get-shareware.py</code>, then reload.</p>
+
+  <label>The rest of the page keeps working
+    <input placeholder="Type here while the game is paused"></label>
+
+  <p><a href="https://github.com/zachflower/doom.gif">Source, embed instructions, and licensing</a></p>
+</main>
 <script src="../dist/doom-gif.js" defer></script>
+</body>
 </html>

@@ -1,4 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+// Runs Doom off the main thread. Protocol, from the page:
+//   init {wad}   fetch the WAD, boot the engine, reply 'ready'
+//   resume/pause start or stop the 35 Hz loop (pause also releases held keys)
+//   key {key,down}
+// and back: 'frame' {pixels}, 'ready', 'error' {message}.
+// 'inspect' and 'compare' are test-only; the badge never sends them.
 import createDoom from './doom.js';
 import { render, modes } from './render.js';
 let engine, timer, running = false, started = false, deadline;

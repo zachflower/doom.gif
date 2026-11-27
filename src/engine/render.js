@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// All modes consume the same authentic 320×200 engine frame.
+// Scales a 320x200 Doom frame (packed 0xRRGGBB) down to the 88x31 RGBA badge.
+// 'hud-free' is what the badge ships with; the other modes exist for the
+// comparison in docs/findings.md. Every mode reads the same real engine frame.
+
 export const modes = ['nearest', 'filtered', 'letterbox', 'crop', 'hud-free'];
+// source: Uint32Array of 320*200 pixels. output: Uint8ClampedArray of 88*31*4, filled in place.
 export function render(source, output, mode = 'hud-free') {
   output.fill(0);
   let sx = 0, sy = 0, sw = 320, sh = mode === 'hud-free' ? 168 : 200;
@@ -14,6 +18,7 @@ export function render(source, output, mode = 'hud-free') {
       if (x < dx || x >= dx + dw || y < dy || y >= dy + dh) continue;
       const x0 = sx + (x - dx) * sw / dw;
       const y0 = sy + (y - dy) * sh / dh;
+      // Nearest samples one pixel; every other mode averages the source pixels under this one, weighted by overlap.
       if (mode === 'nearest') {
         const pixel = source[Math.min(199, Math.floor(y0 + sh / dh / 2)) * 320 + Math.min(319, Math.floor(x0 + sw / dw / 2))];
         output[offset] = pixel >> 16 & 255;

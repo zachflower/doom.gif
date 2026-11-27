@@ -1,3 +1,13 @@
+/*
+ * doom-gif.js: turns <a data-doom><img ...></a> into a playable Doom canvas.
+ *
+ * Nothing but this file loads until the first click. On click it starts a module
+ * worker (engine/worker.js), swaps the link's children for an 88x31 canvas, and
+ * forwards keyboard input from that canvas to the engine. Escape, a failure, or
+ * page hide puts the original nodes back. Without JavaScript the link is just a link.
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
 (function () {
   'use strict';
 
@@ -31,7 +41,9 @@
   };
   var LETTER_KEYS = { w: 0xad, s: 0xaf, a: 0xa0, d: 0xa1, e: 0xa2 };
 
+  // Only one badge runs at a time.
   var active = null;
+  // Anchors whose engine failed once; later clicks navigate normally.
   var failed = new WeakSet();
   var supported;
 
@@ -69,6 +81,8 @@
     return { id: id, codes: codes };
   }
 
+  // Swaps the anchor's children for the canvas and starts the worker.
+  // Returns a session that can be stopped (restoring the originals) or re-activated.
   function launch(anchor) {
     var wadAttr = (anchor.getAttribute('data-doom-wad') || '').trim();
     var wad = wadAttr ? new URL(wadAttr, document.baseURI).href : new URL('doom1.wad', base).href;
@@ -119,6 +133,7 @@
       held.clear();
     }
 
+    // Run only while the canvas has focus, the window has focus, and the page is visible.
     function sync() {
       var want = focused && document.hasFocus() && document.visibilityState !== 'hidden';
       if (!want) releaseAll();
@@ -197,8 +212,8 @@
       canvas.removeEventListener('blur', onBlur);
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('pagehide', onPageHide);
-window.removeEventListener('blur', onVisibility);
-window.removeEventListener('focus', onVisibility);
+      window.removeEventListener('blur', onVisibility);
+      window.removeEventListener('focus', onVisibility);
       held.clear();
       refs.clear();
 
@@ -226,8 +241,8 @@ window.removeEventListener('focus', onVisibility);
     canvas.addEventListener('blur', onBlur);
     document.addEventListener('visibilitychange', onVisibility);
     window.addEventListener('pagehide', onPageHide);
-window.addEventListener('blur', onVisibility);
-window.addEventListener('focus', onVisibility);
+    window.addEventListener('blur', onVisibility);
+    window.addEventListener('focus', onVisibility);
     worker.addEventListener('message', onMessage);
     worker.addEventListener('error', onWorkerError);
     worker.addEventListener('messageerror', onWorkerError);
@@ -250,6 +265,7 @@ window.addEventListener('focus', onVisibility);
     setTimeout(function () { node.textContent = text; }, 100);
   }
 
+  // One delegated listener, so badges added after load work too.
   function onClick(e) {
     if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     var target = e.target;

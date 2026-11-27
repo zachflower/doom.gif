@@ -27,7 +27,7 @@ belong to their respective owners; this project is not affiliated with id Softwa
 No WAD is included in this repository or its default distribution. The engine's
 GPL does not license Doom artwork, levels, music or other game data. Supply a
 legitimately obtained compatible Doom shareware IWAD separately as described in
-README. Do not redistribute commercial WADs. Additional shareware findings will
+the README. Do not redistribute commercial WADs. Additional shareware findings will
 be recorded in docs/findings.md.
 
 ## Build tools

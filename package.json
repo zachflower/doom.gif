@@ -1,6 +1,18 @@
 {
   "name": "doom-gif",
+  "version": "0.1.0",
+  "description": "An 88x31 website badge that runs real Doom.",
+  "license": "GPL-2.0-or-later",
   "private": true,
-  "scripts": {"test": "playwright test", "build": "sh scripts/build.sh"},
-  "devDependencies": {"@playwright/test": "1.65.1"}
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zachflower/doom.gif.git"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "build": "sh scripts/build.sh"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
 }
