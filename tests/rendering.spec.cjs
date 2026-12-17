@@ -7,7 +7,7 @@ test('same-state genuine rendering comparisons', async ({ page }, info) => {
   await expect(page.locator('canvas')).toHaveCount(1);
   await page.waitForTimeout(1000);
   await page.keyboard.down('w'); await page.waitForTimeout(650); await page.keyboard.up('w');
-  await page.locator('input').focus();
+  await page.locator('a[href^="https://github.com"]').focus();
   const samples = await page.evaluate(async () => {
     const worker = new Worker('../dist/engine/worker.js', { type: 'module' });
     return await new Promise((resolve, reject) => {

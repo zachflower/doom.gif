@@ -1,0 +1,6 @@
+Generated with the built-in imagegen tool.
+
+Use case: logo-brand
+Asset type: GitHub README banner for DOOM.gif, a tiny website badge that runs Doom.
+Create a polished very wide horizontal banner, approximately 3:1 aspect ratio. The ONLY text is exactly "DOOM.gif" with uppercase DOOM and lowercase .gif. Center the complete wordmark as one cohesive composition with ample dark space on all sides. Monumental angular 1990s FPS pixel-art lettering, DOOM in weathered steel with restrained golden copper highlights above and cool gunmetal shadow below, .gif smaller but clearly readable in matching pixel lettering on the same baseline. Deep charcoal almost-black background, subtle coarse pixel dithering and a faint ember-red glow underneath the wordmark. Crisp deliberate pixel clusters, strong silhouette, restrained detail, looks excellent at GitHub README width. Flat front-facing title treatment, no perspective scene.
+No tagline, no subtitles, no badges, no UI, no gameplay screenshot, no characters, no guns, no extra words, no watermarks. Keep the lettering dominant and the background quiet.

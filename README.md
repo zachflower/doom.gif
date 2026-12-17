@@ -1,10 +1,11 @@
-# DOOM.gif
+<h1 align="center"><img src="docs/media/banner.png" alt="DOOM.gif" width="100%"></h1>
 
-An 88×31 website badge that runs real Doom. It looks like any other badge until you click it, then the same 2,728 pixels become the game.
+## Demo
+DOOM.gif is an 88×31 website badge that runs real Doom. It looks like any other badge until you click it, then the same 2,728 pixels become the game.
+
+<p align="center"><a href="docs/media/demo.webm"><img src="docs/media/demo.gif" alt="The native 88×31 badge running Doom, with a labeled 6× detail view, then returning to the original badge." width="640"></a></p>
 
 There's no enlarged play area, no backend, no iframe, and nothing loaded from a CDN. It's static files on your own origin.
-
-The badge artwork's reuse permission isn't settled, and Doom's game data isn't GPL. Read [Licensing](#licensing) before you publish anything.
 
 ## How it works
 

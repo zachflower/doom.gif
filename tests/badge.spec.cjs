@@ -79,7 +79,7 @@ test('real engine: lifecycle, controls, pause, dimensions, and native evidence',
   await page.keyboard.press('e');
   await canvas.screenshot({ path: info.outputPath('gameplay.png') });
   await page.keyboard.down('w');
-  await page.locator('input').focus();
+  await page.locator('a[href^="https://github.com"]').focus();
   await page.keyboard.up('w');
   await page.waitForTimeout(100);
   const paused = await state(page);
